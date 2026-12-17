@@ -1,0 +1,111 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: "Internship Test "
+meta:
+  id: wrk_12a09a42c21540329f5a85e6a7c4c548
+  created: 1797443535550
+  modified: 1797443535550
+  description: ""
+collection:
+  - name: Internships
+    meta:
+      id: fld_84f08558a0934b94ae991a3aea2662c7
+      created: 1797455016672
+      modified: 1797455016672
+      sortKey: -1797455016672
+      description: ""
+    children:
+      - url: http://localhost:8080/api/candidates
+        name: All Internships
+        meta:
+          id: req_73a5f75a328d436fbae6adad6f88965c
+          created: 1797443543076
+          modified: 1797535772493
+          isPrivate: false
+          description: ""
+          sortKey: -1797455018646
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/candidates/3
+        name: One Internship
+        meta:
+          id: req_06c037813cc34748b131c4de08588b78
+          created: 1797455021523
+          modified: 1797535785454
+          isPrivate: false
+          description: ""
+          sortKey: -1797410912813
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/candidates/999
+        name: One Internship Does Not Exist
+        meta:
+          id: req_1a143f621a9d4cb2bb725b98df7d68e6
+          created: 1797455023868
+          modified: 1797535795650
+          isPrivate: false
+          description: ""
+          sortKey: -1797388859896.5
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/candidates
+        name: Insert Internship
+        meta:
+          id: req_f97d86411c1f4b64ad5726659c82ed19
+          created: 1797455032790
+          modified: 1797535830167
+          isPrivate: false
+          description: ""
+          sortKey: -1797377833438.25
+        method: POST
+        body:
+          mimeType: application/json
+          text: |
+            {
+            	"email": "jfghfdg@example.com"
+            }	
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_abf544d79427b8eeb298dd052155dbcfd6f43127
+    created: 1797443535554
+    modified: 1797443535554
+environments:
+  name: Base Environment
+  meta:
+    id: env_abf544d79427b8eeb298dd052155dbcfd6f43127
+    created: 1797443535552
+    modified: 1797443535552
+    isPrivate: false
