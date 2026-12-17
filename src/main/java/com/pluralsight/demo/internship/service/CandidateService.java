@@ -1,5 +1,6 @@
 package com.pluralsight.demo.internship.service;
 
+import com.pluralsight.demo.internship.exception.DuplicateEmailException;
 import com.pluralsight.demo.internship.model.Candidate;
 import com.pluralsight.demo.internship.repository.CandidateRepository;
 import org.springframework.stereotype.Service;
@@ -26,6 +27,9 @@ public class CandidateService {
     }
 
     public Candidate createCandidate(Candidate candidate) {
+        if (candidateRepository.existsByEmailIgnoreCase(candidate.getEmail())) {
+            throw new DuplicateEmailException(candidate.getEmail());
+        }
         return candidateRepository.save(candidate);
     }
 
@@ -39,5 +43,13 @@ public class CandidateService {
 
     public void deleteCandidate(Long id) {
         candidateRepository.deleteById(id);
+    }
+
+    public List<Candidate> searchByName(String name) {
+        return candidateRepository.findByNameContainingIgnoreCase(name);
+    }
+
+    public List<Candidate> searchByEmail(String email) {
+        return candidateRepository.findByEmailContainingIgnoreCase(email);
     }
 }
